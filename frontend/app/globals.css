@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #07090E;
+  --deep: #111726;
+  --cyan: #00F0FF;
+  --violet: #7B2CBF;
+  --matrix: #00FF66;
+}
+
+/* Le fond est posé sur <body> uniquement : il se propage au canvas racine, ce qui
+   laisse le canvas de constellation (z-index -1) visible derrière tout le contenu. */
+body {
+  background-color: var(--void);
+  background-image:
+    radial-gradient(1200px 500px at 15% -10%, rgba(123, 44, 191, 0.16), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgba(0, 240, 255, 0.07), transparent 55%);
+  background-attachment: fixed;
+  color: #DCE4F5;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::selection { background: rgba(0, 240, 255, 0.28); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+@layer components {
+  /* Échelle typographique fluide */
+  .t-display { @apply font-display font-bold tracking-tight leading-[1.05]; font-size: clamp(2.25rem, 1.3rem + 4vw, 4.25rem); }
+  .t-title   { @apply font-display font-semibold tracking-tight; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); }
+  .t-sub     { @apply font-display font-medium; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem); }
+  .t-tag     { @apply font-mono text-xs text-ink-dim; letter-spacing: 0.04em; }
+
+  .panel {
+    @apply rounded-lg border border-edge bg-deep/80 backdrop-blur-sm;
+  }
+  .panel-glow { @apply panel shadow-neon; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium
+           transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary { @apply btn bg-cyan-neon text-void hover:bg-white; }
+  .btn-ghost   { @apply btn border border-edge text-ink hover:border-cyan-neon/60 hover:text-cyan-neon; }
+  .btn-danger  { @apply btn border border-danger/50 text-danger hover:bg-danger/10; }
+
+  .input {
+    @apply w-full rounded-md border border-edge bg-void/70 px-3 py-2.5 text-sm text-ink
+           placeholder:text-ink-dim/60 focus:border-cyan-neon focus:outline-none;
+  }
+
+  /* Étiquette anonymisée, ex. [NOM_1] */
+  .chip-label {
+    @apply inline-block rounded border border-matrix/40 bg-matrix/10 px-1 font-mono text-matrix;
+  }
+  /* Donnée réelle surlignée dans le document d'origine */
+  .chip-real {
+    @apply inline-block rounded border border-violet-neon/60 bg-violet-neon/20 px-1 text-ink;
+  }
+}
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #1E2740; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ── Ondulation au clic ───────────────────────────────────────────── */
+.ob-ripple { position: absolute; width: 0; height: 0; }
+.ob-ripple i {
+  position: absolute; left: 0; top: 0; width: 240px; height: 240px; border-radius: 50%;
+  border: 1.5px solid rgba(0, 240, 255, 0.85); box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+  transform: translate(-50%, -50%) scale(0); opacity: 0;
+  animation: ob-ring 1.2s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+}
+.ob-ripple i:nth-child(2) { animation-delay: 0.14s; border-color: rgba(123, 44, 191, 0.9); box-shadow: 0 0 14px rgba(123, 44, 191, 0.45); }
+.ob-ripple i:nth-child(3) { animation-delay: 0.28s; border-color: rgba(0, 255, 102, 0.8); box-shadow: 0 0 14px rgba(0, 255, 102, 0.35); }
+@keyframes ob-ring {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* ── Dégradé de transition entre interfaces ───────────────────────── */
+.ob-sweep {
+  position: fixed; inset: 0; z-index: 55; pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, rgba(0, 240, 255, 0.22) 40%, rgba(123, 44, 191, 0.3) 52%, rgba(0, 255, 102, 0.18) 64%, transparent 80%);
+  transform: translateX(-100%); animation: ob-sweep 0.95s ease-in-out forwards;
+}
+@keyframes ob-sweep {
+  0% { transform: translateX(-100%); opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ob-ripple, .ob-sweep { display: none; } }
