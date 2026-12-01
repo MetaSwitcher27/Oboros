@@ -1,4 +1,5 @@
 # Oboros
+<<<<<<< HEAD
 
 Application web d'anonymisation / ré-injection de documents (PDF, DOCX, images, TXT) avec traitement **100 % local** : aucune donnée ne quitte votre infrastructure.
 
@@ -86,3 +87,6 @@ Un script de vérification des moteurs (substitution, numérotation, aller-retou
 - L'OCR des étiquettes entre crochets est fragile : préférer les PDF/DOCX natifs pour la ré-injection.
 - Traitement synchrone : à remplacer par une file de tâches (Celery/RQ) à grande échelle.
 - Pas de limitation de débit (rate limiting) : à ajouter devant l'API (reverse proxy ou middleware).
+=======
+Oboros is a web app that automatically replaces sensitive data in a document (names, places, hotels, phone numbers, emails, IBANs, credit cards, SIRET…) with unique tags like [NAME_1] or [HOTEL_1], while keeping the original document's layout.
+>>>>>>> 4b53fdfac037dcbc83c8888b1562278ce1e3269a
